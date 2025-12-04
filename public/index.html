@@ -1,0 +1,113 @@
+l <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mundos Submersos — Animais Extintos</title>
+  <link rel="stylesheet" href="style.css" />
+    <!-- Bibliotecas -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.8.0/dist/tf.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+  <!-- Script principal -->
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="background">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+
+  <header class="header">
+    <h1 class="logo">🌌 Mundos Submersos</h1>
+    <nav class="nav">
+      <a href="#">Início</a>    
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h2>Sonhos Perdidos no Fundo do Mar</h2>
+      <p>Explore os ecos das criaturas que um dia reinaram nas profundezas — agora apenas memórias submersas.</p>
+      <div class="buttons">
+        <button id="abrirIA">✨ IA de Reconhecimento</button>
+        <button id="btnAbrirChatbot">🌙 Chat-bot</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <h3>Criaturas do Passado</h3>
+    <div class="cards">
+      <div class="card">
+        <img src="static/20251112_0959_Megalodon Submerso_simple_compose_01k9w2aaepez3rn3mp5ymvv98m.png" alt="Megalodon">
+        <h4>Megalodon</h4>
+        <p>O tubarão gigante dos mares pré-históricos — seus dentes chegavam a 18 cm.</p>
+      </div>
+
+      <div class="card">
+        <img src="static/20251112_1004_Ammonite Subaquática_simple_compose_01k9w2k2yxecds9sqve7mqjj72.png" alt="Ammonite">
+        <h4>Ammonite</h4>
+        <p>Moluscos de conchas espiraladas — extintos há 66 milhões de anos, junto aos dinossauros.</p>
+      </div>
+
+      <div class="card">
+        <img src="static/20251112_1007_Dunkleosteus Submerso_simple_compose_01k9w2q2w5enp88nxwv5yjm68q.png" alt="Dunkleosteus">
+        <h4>Dunkleosteus</h4>
+        <p>Um peixe blindado colossal com mandíbulas afiadas como lâminas, do período Devoniano.</p>
+      </div>
+
+      <div class="card">
+        <img src="static/20251112_1009_Helicoprion Submarino_simple_compose_01k9w2w70kes396g4hthrdf4wd.png" alt="Helicoprion">
+        <h4>Helicoprion</h4>
+        <p>Um tubarão bizarro com dentes em espiral — uma verdadeira serra viva dos mares antigos.</p>
+      </div>
+
+      <div class="card">
+        <img src="static/20251112_1011_Ichthyosaurus Submarino_simple_compose_01k9w2zhqtfxsb6rrs9xy9ddyt (1).png" alt="Ichthyosaurus">
+        <h4>Ichthyosaurus</h4>
+        <p>Réptil marinho com forma de golfinho — viveu há cerca de 200 milhões de anos.</p>
+      </div>
+
+      <div class="card">
+        <img src="static/20251112_1014_Lionpleurodon Submarino_simple_compose_01k9w349vqfjxbz1804nm7r7mw.png" alt="Liopleurodon">
+        <h4>Liopleurodon</h4>
+        <p>Predador temível de 25 metros, com mandíbulas gigantes — o “tiranossauro dos mares”.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Mundos Submersos — Onde o mar encontra os sonhos perdidos.</p>
+  </footer>
+
+  <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+<df-messenger
+  intent="WELCOME"
+  chat-title="Robert"
+  agent-id="d396cafd-0d12-4f5a-bed2-ddbb355260d5"
+  language-code="pt-br"
+></df-messenger>
+
+  <!-- Modal da câmera (inicialmente escondido) -->
+  <div id="cameraModal" class="modal" aria-hidden="true" style="display:none;">
+    <div class="modal-content">
+      <button id="fecharModal" class="botao-fechar" title="Fechar">❌</button>
+      <h2 class="modal-title">Reconhecimento Facial</h2>
+      <div class="video-wrap">
+        <video id="video" autoplay muted playsinline></video>
+      </div>
+      <div class="controls">
+        <button id="tirarFoto" class="botao-foto" title="Tirar foto">📸</button>
+      </div>
+      <p id="modalStatus" class="modal-status">Aguardando...</p>
+      <canvas id="fotoCanvas" style="display:none;"></canvas>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resultado — Mundos Submersos</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* --- ESTILOS EXCLUSIVOS DA PÁGINA DE RESULTADO --- */
+
+    body {
+      background: radial-gradient(circle at bottom, #0a2a43 0%, #07335c 60%, #021d35 100%);
+      color: #e0fbfc;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    h1, h2 {
+      text-shadow: 0 0 12px #48cae4;
+    }
+
+    .result-card {
+      margin: 30px auto;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(120, 205, 255, 0.35);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .result-card img {
+      width: 100%;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 20px rgba(170, 230, 255, 0.4);
+    }
+
+    .back-btn {
+      padding: 12px 26px;
+      font-size: 1rem;
+      background: linear-gradient(90deg, #a2d2ff, #bde0fe);
+      color: #023047;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 0 12px rgba(173, 232, 244, 0.5);
+    }
+
+    .back-btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #caf0f8, #ade8f4);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <h1 class="logo">🌌 Mundos Submersos</h1>
+    <nav class="nav">
+      <a href="index.html">Início</a>
+      <a href="#">Curiosidades</a>
+      <a href="#">Galeria</a>
+      <a href="#">Contato</a>
+    </nav>
+  </header>
+
+  <h1>🌊 Emoção Detectada:</h1>
+  <h2 id="emocaoTitle">Processando...</h2>
+  <p id="confTitle"></p>
+
+  <div class="result-card">
+    <img id="imagemEmocao" alt="Imagem relacionada à emoção" />
+    <button class="back-btn" onclick="voltar()">Voltar</button>
+  </div>
+
+  <script>
+    const imagensPorEmocao = {
+      feliz: [
+        'static/mar_feliz/1.png',
+        'static/mar_feliz/2.png'
+      ],
+      triste: [
+        'static/mar_triste/3.png',
+        'static/mar_triste/4.png'
+      ],
+      neutro: [
+        'static/mar_neutro/5.png',
+        'static/mar_neutro/6.png'
+      ]
+    };
+
+    const traducoes = {
+      happy: 'feliz',
+      sad: 'triste',
+      neutral: 'neutro',
+      angry: 'triste',
+      fearful: 'triste',
+      disgusted: 'triste',
+      surprised: 'feliz'
+    };
+
+    function getQueryParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    function imagemAleatoria(lista) {
+      return lista[Math.floor(Math.random() * lista.length)];
+    }
+
+    const emocaoOriginal = getQueryParam('emocao') || 'neutral';
+    const conf = getQueryParam('conf') || '0';
+    const emocaoTraduzida = traducoes[emocaoOriginal] || 'nenhuma';
+
+    document.getElementById('emocaoTitle').innerText =
+      emocaoTraduzida.charAt(0).toUpperCase() + emocaoTraduzida.slice(1);
+
+    document.getElementById('confTitle').innerText =
+      `Confiança: ${conf}%`;
+
+    if (imagensPorEmocao[emocaoTraduzida] && imagensPorEmocao[emocaoTraduzida].length > 0) {
+      document.getElementById('imagemEmocao').src =
+        imagemAleatoria(imagensPorEmocao[emocaoTraduzida]);
+    } else {
+      document.getElementById('imagemEmocao').style.display = 'none';
+    }
+
+    function voltar() {
+      window.location.href = 'index.html';
+    }
+  </script>
+
+</body>
+</html>
